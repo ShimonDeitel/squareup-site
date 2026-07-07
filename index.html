@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squareup — Spare Change Jar</title>
+<style>
+  :root {
+    --mint: #bfeedd;
+    --mint-deep: #337246;
+    --jar-glass: #e6f7f0;
+    --copper: #b76a3d;
+    --copper-bright: #d98c4d;
+    --ink: #1f2922;
+    --bg: #f5faf7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 6vw;
+  }
+  .logo { font-weight: 800; font-size: 20px; }
+  .logo span { color: var(--mint-deep); }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 14px;
+    opacity: 0.75;
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding: 40px 6vw 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-copy { flex: 1 1 420px; min-width: 280px; }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    font-weight: 800;
+  }
+  .hero h1 em { font-style: normal; color: var(--mint-deep); }
+  .hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #3a463f;
+    max-width: 480px;
+  }
+  .cta {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 28px;
+    background: var(--mint-deep);
+    color: white;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(51,114,70,0.25);
+  }
+  .jar-wrap { flex: 1 1 320px; display: flex; justify-content: center; }
+  .jar {
+    width: 220px;
+    height: 280px;
+    position: relative;
+  }
+  .jar-lid {
+    position: absolute;
+    top: 0; left: 25px; right: 25px;
+    height: 30px;
+    background: var(--mint-deep);
+    border-radius: 6px;
+  }
+  .jar-body {
+    position: absolute;
+    top: 28px; left: 0; right: 0; bottom: 0;
+    background: white;
+    border: 6px solid var(--mint-deep);
+    border-radius: 28px;
+    overflow: hidden;
+  }
+  .jar-fill {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    background: var(--copper);
+    animation: fillrise 3s ease-in-out infinite alternate;
+  }
+  @keyframes fillrise {
+    from { height: 40%; }
+    to { height: 58%; }
+  }
+  .coin {
+    position: absolute;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--copper-bright);
+    border: 3px solid var(--copper);
+  }
+  .coin.c1 { bottom: 20px; left: 30px; }
+  .coin.c2 { bottom: 55px; left: 90px; }
+  .coin.c3 { bottom: 15px; left: 140px; }
+  .coin.c4 { bottom: 70px; left: 40px; }
+
+  section.features {
+    background: white;
+    padding: 80px 6vw;
+  }
+  .features-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+  }
+  .feature {
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--bg);
+  }
+  .feature svg { width: 36px; height: 36px; color: var(--mint-deep); margin-bottom: 16px; }
+  .feature h3 { margin: 0 0 8px; font-size: 18px; }
+  .feature p { margin: 0; color: #4a564d; font-size: 15px; line-height: 1.5; }
+
+  section.shake {
+    padding: 80px 6vw;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  section.shake h2 { font-size: 32px; margin-bottom: 16px; }
+  section.shake p { font-size: 17px; color: #3a463f; line-height: 1.6; }
+
+  footer {
+    padding: 40px 6vw;
+    text-align: center;
+    color: #74807a;
+    font-size: 13px;
+  }
+  footer a { color: var(--mint-deep); text-decoration: none; margin: 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Square<span>up</span></div>
+  <nav>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Support</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Every purchase leaves <em>spare change</em>.<br>Toss it in a jar.</h1>
+    <p>Squareup tracks the round-up on every purchase you log — no bank account, no linking, no fees. Watch your jar fill up toward a real goal, one round-up at a time.</p>
+    <a class="cta" href="#">Get Squareup</a>
+  </div>
+  <div class="jar-wrap">
+    <div class="jar">
+      <div class="jar-lid"></div>
+      <div class="jar-body">
+        <div class="jar-fill">
+          <div class="coin c1"></div>
+          <div class="coin c2"></div>
+          <div class="coin c3"></div>
+          <div class="coin c4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="features">
+  <div class="features-grid">
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="13" rx="3"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+      <h3>No bank link, ever</h3>
+      <p>Log a purchase amount manually and Squareup computes the round-up instantly. Your financial data never leaves your phone.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <h3>Real fill-level jar</h3>
+      <p>Your jar visually fills with coins as round-ups accumulate — a literal, satisfying progress bar toward your goal.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m14.5-6.5-2 2M8.5 15.5l-2 2m0-11 2 2m7 7 2 2"/></svg>
+      <h3>Shake to toss</h3>
+      <p>No time to type an amount? Shake the jar for a randomized quick round-up — a playful way to keep the habit alive.</p>
+    </div>
+  </div>
+</section>
+
+<section class="shake">
+  <h2>Built for the habit, not the spreadsheet</h2>
+  <p>Squareup is deliberately simple: one jar (or several with Pro), one goal, one satisfying fill animation. No accounts, no ads, no tracking. Just spare change adding up.</p>
+</section>
+
+<footer>
+  <div>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="support.html">Support</a>
+  </div>
+  <p>&copy; 2026 Squareup. All rights reserved.</p>
+</footer>
+</body>
+</html>
